@@ -106,116 +106,122 @@ class _AssignTaskState extends State<AssignTask> {
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
-      appBar: AppBar(
-        title: Text(
-          'Assign New Task',
-          style: TextStyle(fontWeight: FontWeight.bold),
+    return GestureDetector(
+      onTap: FocusManager.instance.primaryFocus?.unfocus,
+      child: Scaffold(
+        appBar: AppBar(
+          title: Text(
+            'Assign New Task',
+            style: TextStyle(fontWeight: FontWeight.bold),
+          ),
+          centerTitle: true,
+          backgroundColor: Color(0xFF1B233D),
+          foregroundColor: Colors.white,
+          elevation: 0,
+          leading: IconButton(
+            onPressed: () {
+              Navigator.pop(context);
+            },
+            icon: Icon(Icons.arrow_back_ios),
+          ),
         ),
-        centerTitle: true,
-        backgroundColor: Color(0xFF1B233D),
-        foregroundColor: Colors.white,
-        elevation: 0,
-        leading: IconButton(
-          onPressed: () {
-            Navigator.pop(context);
-          },
-          icon: Icon(Icons.arrow_back_ios),
-        ),
-      ),
-      body: SingleChildScrollView(
-        padding: EdgeInsets.all(20),
-        child: Form(
-          key: formKey,
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Text(
-                'Assigned To',
-                style: TextStyle(fontWeight: FontWeight.bold, fontSize: 18),
-              ),
-              SizedBox(height: 8),
-              widget.internUid != null ? internBox() : dropdown(),
-              SizedBox(height: 16),
-              Text('Task Title', style: TextStyle(fontWeight: FontWeight.bold)),
-              SizedBox(height: 8),
-              TextFormField(
-                controller: titleController,
-                decoration: InputDecoration(
-                  hintText: 'e.g., Flutter Developer',
-                  filled: true,
-                  fillColor: Colors.white,
-                  border: OutlineInputBorder(
-                    borderRadius: BorderRadius.circular(10),
-                  ),
+        body: SingleChildScrollView(
+          padding: EdgeInsets.all(20),
+          child: Form(
+            key: formKey,
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(
+                  'Assigned To',
+                  style: TextStyle(fontWeight: FontWeight.bold, fontSize: 18),
                 ),
-                validator: (value) =>
-                    value!.isEmpty ? 'Please enter a title' : null,
-              ),
-              SizedBox(height: 16),
-              Text(
-                'Description',
-                style: TextStyle(fontWeight: FontWeight.bold),
-              ),
-              SizedBox(height: 8),
-              TextFormField(
-                controller: descriptionController,
-                maxLines: 5,
-                decoration: InputDecoration(
-                  hintText: 'Task details...',
-                  filled: true,
-                  fillColor: Colors.white,
-                  border: OutlineInputBorder(
-                    borderRadius: BorderRadius.circular(10),
-                  ),
+                SizedBox(height: 8),
+                widget.internUid != null ? internBox() : dropdown(),
+                SizedBox(height: 16),
+                Text(
+                  'Task Title',
+                  style: TextStyle(fontWeight: FontWeight.bold),
                 ),
-                validator: (value) =>
-                    value!.isEmpty ? 'Please enter a description' : null,
-              ),
-              SizedBox(height: 16),
-              Text('Deadline', style: TextStyle(fontWeight: FontWeight.bold)),
-              SizedBox(height: 8),
-              InkWell(
-                onTap: dueDate,
-                child: Container(
-                  padding: EdgeInsets.symmetric(horizontal: 16, vertical: 16),
-                  decoration: BoxDecoration(
-                    color: Colors.white,
-                    borderRadius: BorderRadius.circular(10),
+                SizedBox(height: 8),
+                TextFormField(
+                  controller: titleController,
+                  decoration: InputDecoration(
+                    hintText: 'e.g., Flutter Developer',
+                    filled: true,
+                    fillColor: Colors.white,
+                    border: OutlineInputBorder(
+                      borderRadius: BorderRadius.circular(10),
+                    ),
                   ),
-                  child: Row(
-                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                    children: [
-                      Text(
-                        '${selectedDate.day}/${selectedDate.month}/${selectedDate.year}',
-                      ),
-                      Icon(Icons.calendar_today),
-                    ],
-                  ),
+                  validator: (value) =>
+                      value!.isEmpty ? 'Please enter a title' : null,
                 ),
-              ),
-              SizedBox(height: 40),
-              SizedBox(
-                width: double.infinity,
-                height: 55,
-                child: ElevatedButton(
-                  onPressed: isLoading ? null : submitTask,
-                  style: ElevatedButton.styleFrom(
-                    backgroundColor: Color(0xFF549A96),
-                    foregroundColor: Colors.white,
+                SizedBox(height: 16),
+                Text(
+                  'Description',
+                  style: TextStyle(fontWeight: FontWeight.bold),
+                ),
+                SizedBox(height: 8),
+                TextFormField(
+                  controller: descriptionController,
+                  maxLines: 5,
+                  decoration: InputDecoration(
+                    hintText: 'Task details...',
+                    filled: true,
+                    fillColor: Colors.white,
+                    border: OutlineInputBorder(
+                      borderRadius: BorderRadius.circular(10),
+                    ),
                   ),
-                  child: isLoading
-                      ? CircularProgressIndicator()
-                      : Text(
-                          'Assign Task',
-                          style: TextStyle(
-                            fontWeight: FontWeight.bold,
-                            fontSize: 18,
-                          ),
+                  validator: (value) =>
+                      value!.isEmpty ? 'Please enter a description' : null,
+                ),
+                SizedBox(height: 16),
+                Text('Deadline', style: TextStyle(fontWeight: FontWeight.bold)),
+                SizedBox(height: 8),
+                InkWell(
+                  onTap: dueDate,
+                  child: Container(
+                    padding: EdgeInsets.symmetric(horizontal: 16, vertical: 16),
+                    decoration: BoxDecoration(
+                      color: Colors.white,
+                      borderRadius: BorderRadius.circular(10),
+                    ),
+                    child: Row(
+                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                      children: [
+                        Text(
+                          '${selectedDate.day}/${selectedDate.month}/${selectedDate.year}',
                         ),
+                        Icon(Icons.calendar_today),
+                      ],
+                    ),
+                  ),
                 ),
-              ),
-            ],
+                SizedBox(height: 40),
+                SizedBox(
+                  width: double.infinity,
+                  height: 55,
+                  child: ElevatedButton(
+                    onPressed: isLoading ? null : submitTask,
+                    style: ElevatedButton.styleFrom(
+                      backgroundColor: Color(0xFF549A96),
+                      foregroundColor: Colors.white,
+                    ),
+                    child: isLoading
+                        ? CircularProgressIndicator()
+                        : Text(
+                            'Assign Task',
+                            style: TextStyle(
+                              fontWeight: FontWeight.bold,
+                              fontSize: 18,
+                            ),
+                          ),
+                  ),
+                ),
+              ],
+            ),
           ),
         ),
       ),
